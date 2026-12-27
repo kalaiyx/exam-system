@@ -4,6 +4,13 @@ A full-stack college project built with **C++17**, **SQLite**, **cpp-httplib**, 
 
 ---
 
+## Live Preview (Frontend UI on Vercel)
+
+- **Vercel URL:** https://exam-system-frontend-eta.vercel.app/
+- *(Note: Vercel hosts the static **frontend UI/UX only**. The C++17 server and SQLite database cannot run on Vercel, so for full login/exam/result/admin functionality, build and run `exam-server.exe` locally as shown below.)*
+
+---
+
 ## Features
 
 - **Student Authentication**: Register, login, logout, show/hide password toggle, salted SHA-256 hashing (demo-level security), random session tokens, and `autocomplete="off"` + form reset on page load so previous student details don't auto-fill.
