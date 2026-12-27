@@ -1,0 +1,15 @@
+# Compiled binaries and object files
+*.exe
+*.o
+*.out
+
+# Local database and generated exports
+database/exam.db
+database/exam.db-wal
+database/exam.db-shm
+database/results_export.csv
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — ExamPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/admin.html" class="brand">
+        <span class="brand-dot"></span>
+        <span>ExamPortal Admin</span>
+      </a>
+      <nav class="nav-actions">
+        <span id="adminChip" class="user-chip">Admin</span>
+        <button id="logoutBtn" class="btn btn-outline btn-sm" type="button">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <div class="page-header">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p>Manage exam questions, review student results, and export the rank list.</p>
+      </div>
+      <button id="exportCsvBtn" class="btn btn-primary" type="button">Export Results CSV</button>
+    </div>
+
+    <div id="adminAlert" class="alert hidden" role="alert"></div>
+
+    <section class="grid-3" style="margin-bottom: 24px;">
+      <article class="card card-sm stat-card">
+        <div class="stat-label">Total Students</div>
+        <div id="statStudents" class="stat-value">0</div>
+      </article>
+      <article class="card card-sm stat-card stat-pass">
+        <div class="stat-label">Passed Attempts</div>
+        <div id="statPass" class="stat-value">0</div>
+      </article>
+      <article class="card card-sm stat-card stat-fail">
+        <div class="stat-label">Failed Attempts</div>
+        <div id="statFail" class="stat-value">0</div>
+      </article>
+    </section>
+
+    <div class="tabs">
+      <button id="tabResults" class="tab-btn active" type="button">Results &amp; Rank List</button>
+      <button id="tabQuestions" class="tab-btn" type="button">Manage Questions</button>
+    </div>
+
+    <section id="resultsPanel" class="card">
+      <div class="toolbar">
+        <h2 style="font-size: 1.2rem;">Rank List</h2>
+        <div class="search-row">
+          <input id="searchInput" class="form-control" type="text" placeholder="Search by Register No..." style="width: 220px;" />
+          <button id="searchBtn" class="btn btn-outline btn-sm" type="button">Search</button>
+          <button id="resetSearchBtn" class="btn btn-outline btn-sm" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Name</th>
+              <th>Register No</th>
+              <th>Score</th>
+              <th>Percentage</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody">
+            <tr>
+              <td colspan="8" class="empty-state">Loading results...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="questionsPanel" class="hidden">
+      <div class="card" style="margin-bottom: 20px;">
+        <h2 id="questionFormTitle" style="font-size: 1.2rem; margin-bottom: 14px;">Add New Question</h2>
+        <form id="questionForm" novalidate>
+          <input id="editQuestionId" type="hidden" />
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="qSubject">Subject</label>
+              <select id="qSubject" class="form-control">
+                <option value="GK">GK</option>
+                <option value="Aptitude">Aptitude</option>
+                <option value="English">English</option>
+                <option value="Basic C++">Basic C++</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="qAnswer">Correct Answer</label>
+              <select id="qAnswer" class="form-control">
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="qText">Question</label>
+            <textarea id="qText" class="form-control" placeholder="Enter the question text..." required></textarea>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="qOptA">Option A</label>
+              <input id="qOptA" class="form-control" type="text" required />
+            </div>
+            <div class="form-group">
+              <label for="qOptB">Option B</label>
+              <input id="qOptB" class="form-control" type="text" required />
+            </div>
+            <div class="form-group">
+              <label for="qOptC">Option C</label>
+              <input id="qOptC" class="form-control" type="text" required />
+            </div>
+            <div class="form-group">
+              <label for="qOptD">Option D</label>
+              <input id="qOptD" class="form-control" type="text" required />
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px;">
+            <button id="saveQuestionBtn" class="btn btn-primary" type="submit">Add Question</button>
+            <button id="cancelEditBtn" class="btn btn-outline hidden" type="button">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <h2 style="font-size: 1.2rem;">Question Bank (<span id="questionCount">0</span>)</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Subject</th>
+                <th>Question</th>
+                <th>Answer</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="questionsBody">
+              <tr>
+                <td colspan="5" class="empty-state">Loading questions...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

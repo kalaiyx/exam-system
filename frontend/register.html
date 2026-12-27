@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — ExamPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/index.html" class="brand">
+        <span class="brand-dot"></span>
+        <span>ExamPortal</span>
+      </a>
+      <nav class="nav-actions">
+        <a href="/login.html" class="btn btn-outline btn-sm">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <section class="card auth-card">
+      <h1>Student Registration</h1>
+      <p class="auth-subtitle">Create your account to start taking online exams.</p>
+
+      <div id="registerAlert" class="alert hidden" role="alert"></div>
+
+      <form id="registerForm" autocomplete="off" novalidate>
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input id="name" class="form-control" type="text" placeholder="e.g. Kalaiyarasu" autocomplete="off" required />
+        </div>
+
+        <div class="form-group">
+          <label for="registerNo">Register Number</label>
+          <input id="registerNo" class="form-control" type="text" placeholder="e.g. 24AD001" autocomplete="off" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-row">
+            <input id="password" class="form-control" type="password" placeholder="At least 6 characters" autocomplete="new-password" required />
+            <button id="togglePassword" class="toggle-pass" type="button">Show</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="password-row">
+            <input id="confirmPassword" class="form-control" type="password" placeholder="Re-enter your password" autocomplete="new-password" required />
+            <button id="toggleConfirmPassword" class="toggle-pass" type="button">Show</button>
+          </div>
+        </div>
+
+        <button id="registerBtn" class="btn btn-primary" type="submit" style="width: 100%; margin-top: 6px;">Create Account</button>
+      </form>
+
+      <p class="auth-footer">
+        Already registered? <a href="/login.html">Login here</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/register.js"></script>
+</body>
+</html>

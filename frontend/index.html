@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamPortal — Online Examination System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/index.html" class="brand">
+        <span class="brand-dot"></span>
+        <span>ExamPortal</span>
+      </a>
+      <nav class="nav-actions">
+        <a href="/login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="/register.html" class="btn btn-primary btn-sm">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="hero-badge">C++17 + SQLite College Project</span>
+        <h1>Simple, fast online exams with instant results.</h1>
+        <p>
+          Log in, take a 10-minute timed exam with random questions, and get your
+          PASS or FAIL result, subject breakdown, and full answer review right away.
+        </p>
+        <div class="hero-actions">
+          <a href="/register.html" class="btn btn-primary btn-lg">Get Started</a>
+          <a href="/login.html" class="btn btn-outline btn-lg">Student / Admin Login</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 14px; color: var(--primary);">Exam Snapshot</h3>
+        <ul class="summary-list">
+          <li><span>Questions per Exam</span><strong>10 Random</strong></li>
+          <li><span>Time Limit</span><strong>10 Minutes</strong></li>
+          <li><span>Marks per Question</span><strong>1 Mark</strong></li>
+          <li><span>Negative Marking</span><strong>None (0)</strong></li>
+          <li><span>Pass Percentage</span><strong>33% or more</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="feature-grid">
+      <article class="card card-sm feature-card">
+        <h3>Timed & Fair</h3>
+        <p>The C++ server tracks start time, keeps your paper on refresh, and auto-submits when the clock hits zero.</p>
+      </article>
+      <article class="card card-sm feature-card">
+        <h3>Instant Result Review</h3>
+        <p>See your marks, PASS/FAIL status, time taken, subject-wise bars, and right/wrong answer review immediately.</p>
+      </article>
+      <article class="card card-sm feature-card">
+        <h3>Admin Control</h3>
+        <p>Admins can add, edit, and delete questions, search results, view the sorted rank list, and export CSV files.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Built as a first-year B.Tech AI &amp; Data Science C++ project. Demo-level security only.
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/index.js"></script>
+</body>
+</html>

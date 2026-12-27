@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Result — ExamPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="confettiLayer" class="confetti-layer"></div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a id="homeLink" href="/dashboard.html" class="brand">
+        <span class="brand-dot"></span>
+        <span>ExamPortal</span>
+      </a>
+      <nav class="nav-actions">
+        <a id="backBtn" href="/dashboard.html" class="btn btn-outline btn-sm">Back to Dashboard</a>
+        <button id="logoutBtn" class="btn btn-outline btn-sm" type="button">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <div id="resultAlert" class="alert hidden" role="alert"></div>
+
+    <section id="resultHero" class="card result-hero hidden">
+      <div id="resultIconWrap" class="result-icon-wrap"></div>
+      <div id="resultStatus" class="result-status">-</div>
+      <div id="resultScore" class="result-score-big">-</div>
+      <p id="resultMessage" class="result-message"></p>
+    </section>
+
+    <section id="statsGrid" class="grid-4 hidden" style="margin-bottom: 24px;">
+      <article class="card card-sm stat-card stat-pass">
+        <div class="stat-label">Correct</div>
+        <div id="statCorrect" class="stat-value">0</div>
+      </article>
+      <article class="card card-sm stat-card stat-fail">
+        <div class="stat-label">Wrong</div>
+        <div id="statWrong" class="stat-value">0</div>
+      </article>
+      <article class="card card-sm stat-card">
+        <div class="stat-label">Skipped</div>
+        <div id="statSkipped" class="stat-value" style="color: var(--muted);">0</div>
+      </article>
+      <article class="card card-sm stat-card">
+        <div class="stat-label">Time Taken</div>
+        <div id="statTime" class="stat-value">00:00</div>
+      </article>
+    </section>
+
+    <section id="subjectCard" class="card hidden" style="margin-bottom: 24px;">
+      <h2 style="font-size: 1.2rem;">Subject-wise Performance</h2>
+      <div id="subjectBars" class="subject-bars"></div>
+    </section>
+
+    <section id="reviewCard" class="card hidden">
+      <h2 style="font-size: 1.2rem;">Answer Review</h2>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/result.js"></script>
+</body>
+</html>

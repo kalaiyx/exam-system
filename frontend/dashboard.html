@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — ExamPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/dashboard.html" class="brand">
+        <span class="brand-dot"></span>
+        <span>ExamPortal</span>
+      </a>
+      <nav class="nav-actions">
+        <span id="studentChip" class="user-chip">Student</span>
+        <button id="logoutBtn" class="btn btn-outline btn-sm" type="button">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <div class="page-header">
+      <div>
+        <h1 id="welcomeHeading">Welcome!</h1>
+        <p>Ready for your next test? Review the rules and jump right in.</p>
+      </div>
+      <button id="startExamBtnTop" class="btn btn-primary btn-lg" type="button">Start Exam</button>
+    </div>
+
+    <div id="dashAlert" class="alert hidden" role="alert"></div>
+
+    <section class="grid-2" style="margin-bottom: 24px;">
+      <article class="card">
+        <h2 style="font-size: 1.2rem; color: var(--primary);">Exam Rules</h2>
+        <ul class="rules-list">
+          <li>Each exam has <strong>10 random questions</strong> (GK, Aptitude, English, Basic C++).</li>
+          <li>Time limit is <strong>10 minutes</strong>. The timer turns red in the last minute.</li>
+          <li>Each correct answer gives <strong>1 mark</strong>. No negative marking.</li>
+          <li>Your answers and timer stay safe even if you refresh the page.</li>
+          <li>Pass mark is <strong>33% or more</strong>. Auto-submits when time runs out.</li>
+        </ul>
+        <button id="startExamBtn" class="btn btn-primary" type="button">Start Exam</button>
+      </article>
+
+      <article class="card stat-card" style="display: flex; flex-direction: column; justify-content: center;">
+        <div class="stat-label">Best Score</div>
+        <div id="bestScoreValue" class="stat-value">-</div>
+        <p id="bestScoreSub" style="color: var(--muted); font-size: 0.92rem; margin-top: 6px;">
+          Complete your first exam to unlock your best score.
+        </p>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2 style="font-size: 1.2rem;">Past Attempts</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Score</th>
+              <th>Percentage</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="attemptsBody">
+            <tr>
+              <td colspan="5" class="empty-state">Loading your attempts...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

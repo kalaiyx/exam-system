@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam in Progress — ExamPortal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <span class="brand">
+        <span class="brand-dot"></span>
+        <span>ExamPortal</span>
+      </span>
+      <div class="nav-actions">
+        <div id="timerBox" class="timer-box" aria-live="polite">
+          <span>Time Left:</span>
+          <span id="timerText">10:00</span>
+        </div>
+        <button id="headerSubmitBtn" class="btn btn-success btn-sm" type="button">Submit</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <div id="examAlert" class="alert hidden" role="alert"></div>
+
+    <div class="exam-layout">
+      <section class="card">
+        <div class="question-meta">
+          <span id="questionNumber" class="question-number">Loading question...</span>
+          <span id="questionSubject" class="badge badge-subject">Subject</span>
+        </div>
+
+        <p id="questionText" class="question-text">Please wait while your exam loads.</p>
+
+        <div id="optionsList" class="options-list"></div>
+
+        <div class="exam-controls">
+          <div class="exam-controls-left">
+            <button id="prevBtn" class="btn btn-outline" type="button">Previous</button>
+            <button id="clearBtn" class="btn btn-outline" type="button">Clear</button>
+            <button id="markBtn" class="btn btn-review" type="button">Mark for Review</button>
+          </div>
+          <div class="exam-controls-right">
+            <button id="saveNextBtn" class="btn btn-primary" type="button">Save &amp; Next</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card card-sm">
+        <h2 class="palette-title">Question Palette</h2>
+        <div id="paletteGrid" class="palette-grid"></div>
+
+        <div class="legend-list">
+          <div class="legend-item">
+            <span class="legend-dot" style="background: #e2e8f0;"></span>
+            <span>Not Visited</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background: var(--danger);"></span>
+            <span>Not Answered</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background: var(--success);"></span>
+            <span>Answered</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background: var(--review);"></span>
+            <span>Marked for Review</span>
+          </div>
+        </div>
+
+        <button id="submitBtn" class="btn btn-success" type="button" style="width: 100%;">Submit Exam</button>
+      </aside>
+    </div>
+  </main>
+
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card">
+      <h2 id="confirmTitle">Submit your exam?</h2>
+      <p id="confirmSummary">You will not be able to change your answers after submitting.</p>
+      <div class="modal-actions">
+        <button id="cancelSubmitBtn" class="btn btn-outline" type="button">Go Back</button>
+        <button id="confirmSubmitBtn" class="btn btn-success" type="button">Yes, Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/exam.js"></script>
+</body>
+</html>
