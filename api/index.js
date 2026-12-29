@@ -16,12 +16,28 @@ let pool = null;
 let initPromise = null;
 
 function getConnectionString() {
-  return (
+  const direct =
     process.env.DATABASE_URL ||
     process.env.POSTGRES_URL ||
     process.env.POSTGRES_PRISMA_URL ||
-    ""
-  );
+    process.env.STORAGE_POSTGRES_URL ||
+    process.env.STORAGE_POSTGRES_URL_NON_POOLING ||
+    process.env.STORAGE_DATABASE_URL ||
+    "";
+  if (direct) return direct;
+
+  // Support custom Vercel Storage connection prefixes (e.g. MYDB_POSTGRES_URL).
+  for (const [key, value] of Object.entries(process.env)) {
+    if (
+      value &&
+      (key.endsWith("_POSTGRES_URL") ||
+        key.endsWith("_POSTGRES_URL_NON_POOLING") ||
+        key.endsWith("_DATABASE_URL"))
+    ) {
+      return value;
+    }
+  }
+  return "";
 }
 
 function getPool() {
