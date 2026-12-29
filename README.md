@@ -4,10 +4,16 @@ A full-stack college project built with **C++17**, **SQLite**, **cpp-httplib**, 
 
 ---
 
-## Live Preview (Frontend UI on Vercel)
+## Live Preview (Full-Stack on Vercel)
 
 - **Vercel URL:** https://exam-system-frontend-eta.vercel.app/
-- *(Note: Vercel hosts the static **frontend UI/UX only**. The C++17 server and SQLite database cannot run on Vercel, so for full login/exam/result/admin functionality, build and run `exam-server.exe` locally as shown below.)*
+- Vercel runs both the static `frontend/` and the Serverless API (`api/index.js`) backed by PostgreSQL (`DATABASE_URL`).
+- To enable the database on Vercel:
+  1. Upload `api/index.js`, `package.json`, and `vercel.json` along with `frontend/` to your GitHub repo.
+  2. In Vercel Dashboard → **Storage** → add a free **Neon** (or Supabase) Postgres database and connect it to the project (this automatically sets `DATABASE_URL` / `POSTGRES_URL`).
+  3. Set Vercel **Root Directory** to `exam-system` (if the repo has an outer folder) and click **Redeploy**.
+  4. On the first request, `api/index.js` automatically creates all tables, adds the default admin (`ADMIN001` / `Admin@123`), and seeds the 20 starter questions.
+- *(Your original C++17 + SQLite server in `backend/` is untouched and still runs locally via `exam-server.exe`.)*
 
 ---
 
