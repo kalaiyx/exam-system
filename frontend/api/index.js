@@ -41,21 +41,35 @@ function getConnectionString() {
 }
 
 function getPool() {
-  const connectionString = getConnectionString();
-  if (!connectionString) {
+  const rawConnectionString = getConnectionString();
+  if (!rawConnectionString) {
     throw new AppError(
       500,
       "Database is not connected yet. Add DATABASE_URL (e.g. Neon or Supabase Postgres) in Vercel Project Settings → Environment Variables and redeploy."
     );
   }
   if (!pool) {
+    let connectionString = rawConnectionString;
+    const isLocal =
+      rawConnectionString.includes("localhost") || rawConnectionString.includes("127.0.0.1");
+
+    // Strip sslmode from the URL so pg respects ssl: { rejectUnauthorized: false }
+    // (Supabase pooler URLs often include ?sslmode=require, which otherwise triggers
+    // SELF_SIGNED_CERT_IN_CHAIN in node-postgres).
+    try {
+      const parsed = new URL(rawConnectionString);
+      parsed.searchParams.delete("sslmode");
+      parsed.searchParams.delete("supa");
+      connectionString = parsed.toString();
+    } catch {
+      // Keep raw string if URL parsing fails
+    }
+
     pool = new Pool({
       connectionString,
-      ssl:
-        connectionString.includes("localhost") || connectionString.includes("127.0.0.1")
-          ? false
-          : { rejectUnauthorized: false },
-      max: 5
+      ssl: isLocal ? false : { rejectUnauthorized: false },
+      max: 5,
+      connectionTimeoutMillis: 10000
     });
   }
   return pool;
@@ -1080,9 +1094,11 @@ module.exports = async function handler(req, res) {
       return sendJson(res, err.status, { ok: false, message: err.message });
     }
     console.error("[Vercel API error]", err);
+    const code = err && err.code ? String(err.code) : "";
+    const detail = code ? ` (error code: ${code})` : "";
     return sendJson(res, 500, {
       ok: false,
-      message: "Something went wrong. Please try again."
+      message: "Something went wrong. Please try again." + detail
     });
   }
 };
