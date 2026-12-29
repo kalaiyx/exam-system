@@ -1,0 +1,9 @@
+{
+  "name": "exam-system-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Online Examination and Result Processing System (Vercel Serverless API + PostgreSQL)",
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}
